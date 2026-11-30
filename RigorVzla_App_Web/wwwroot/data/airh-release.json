@@ -1,0 +1,5 @@
+{
+  "Producto": "AIRH MAX",
+  "Version": "8.1.0.0",
+  "Novedades": "Novedades de la versión 8.1:\n- Nuevo modulo para gestionar APIKEYs en configuración llamad GuardAPI\n- Herramienta de dictado para escribir por medio de la voz\n- Mejoras en la UI completa\n- Reparado sensor de temperatura en Monitor de Equipo\n- Nuevo modulo LLM en Modulo IA \"GuardAPI\""
+}
