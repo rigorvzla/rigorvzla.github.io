@@ -29,5 +29,9 @@ window.mc = {
     enfocar: function (id) {
         const el = document.getElementById(id);
         if (el) { el.focus(); el.select && el.select(); }
+    },
+    scrollA: function (id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 };
