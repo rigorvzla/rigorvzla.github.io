@@ -23,9 +23,6 @@ window.mc = {
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 4000);
     },
-    confirmar: function (mensaje) {
-        return window.confirm(mensaje);
-    },
     enfocar: function (id) {
         const el = document.getElementById(id);
         if (el) { el.focus(); el.select && el.select(); }

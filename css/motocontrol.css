@@ -419,3 +419,109 @@
 .mcapp .table th {
     color: var(--text);
 }
+
+/* ── Montos y textos de ayuda ───────────────────────────────── */
+/* El fondo claro necesita montos legibles: negro y en negrita. */
+.mcapp .hint {
+    color: var(--text-subtle);
+    line-height: 1.6;
+}
+.mcapp .hint strong,
+.mcapp .hint .amount {
+    color: #000;
+    font-weight: 800;
+}
+.mcapp .money-main {
+    font-weight: 700;
+    color: var(--text);
+}
+.mcapp .money-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-subtle);
+    margin-top: 1px;
+    white-space: nowrap;
+}
+
+/* El cursor de escritura debe ser oscuro sobre el fondo blanco. */
+.mcapp .input,
+.mcapp .select,
+.mcapp textarea.input {
+    caret-color: #000;
+}
+
+/* ── Modal de confirmación ──────────────────────────────────── */
+.mcapp .mc-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(13, 71, 161, .45);
+    backdrop-filter: blur(2px);
+    animation: mc-fade .12s ease-out;
+}
+.mcapp .mc-modal {
+    width: min(460px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #E3EAF0;
+    border-radius: 14px;
+    padding: 20px 22px 18px;
+    box-shadow: 0 24px 60px -20px rgba(13, 71, 161, .55);
+    animation: mc-pop .16s ease-out;
+}
+.mcapp .mc-modal-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.mcapp .mc-modal-head h3 {
+    flex: 1;
+    margin: 0;
+    font-size: 17px;
+    color: var(--text);
+}
+.mcapp .mc-modal-close {
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+.mcapp .mc-modal-close:hover {
+    background: #F3F7FB;
+    color: var(--text);
+}
+.mcapp .mc-modal-body {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-subtle);
+}
+.mcapp .mc-modal-body p { margin: 0 0 8px; }
+.mcapp .mc-modal-body p:last-child { margin-bottom: 0; }
+.mcapp .mc-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+@keyframes mc-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes mc-pop {
+    from { opacity: 0; transform: translateY(6px) scale(.98); }
+    to { opacity: 1; transform: none; }
+}
+@media (max-width: 480px) {
+    .mcapp .mc-modal-foot { flex-direction: column-reverse; }
+    .mcapp .mc-modal-foot .btn { width: 100%; }
+}
