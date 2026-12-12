@@ -1,5 +1,5 @@
 /*
- * AIRH MAX - Comportamiento del shell.
+ * RigorVzla · Comportamiento del shell.
  * - Bloquea el scroll cuando el menú móvil está abierto.
  * - Cierra el menú con Escape.
  * - Eleva la top bar al hacer scroll.
@@ -11,12 +11,12 @@
     var body = document.body;
 
     function setNavOpen(open) {
-        var wasOpen = body.classList.contains('airh-nav-open');
-        body.classList.toggle('airh-nav-open', !!open);
+        var wasOpen = body.classList.contains('rv-nav-open');
+        body.classList.toggle('rv-nav-open', !!open);
 
         if (open) {
             window.setTimeout(function () {
-                var first = document.querySelector('.airh-sidebar .nav-item');
+                var first = document.querySelector('.rv-sidebar .nav-item');
                 if (first) {
                     first.focus({ preventScroll: true });
                 }
@@ -29,7 +29,7 @@
         }
     }
 
-    window.airhShell = {
+    window.rvShell = {
         setNavOpen: setNavOpen,
         closeNav: function () {
             setNavOpen(false);
@@ -52,7 +52,7 @@
     var lastScrolled = null;
 
     function syncTopbar() {
-        var topbar = document.querySelector('.airh-topbar');
+        var topbar = document.querySelector('.rv-topbar');
         if (!topbar) {
             return;
         }
